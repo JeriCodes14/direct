@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Direct Gifts</title>
+<meta name="description" content="Scan to send a direct gift via GCash.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue-deep: #0a2a8a;
+    --blue: #0f4bd9;
+    --blue-glow: #3b82ff;
+    --paper: #ffffff;
+    --ink: #0b1b4d;
+    --muted: #5b6b9a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body { min-height: 100%; }
+
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: #fff;
+    background:
+      radial-gradient(60% 50% at 50% 0%, var(--blue-glow) 0%, transparent 70%),
+      linear-gradient(180deg, var(--blue) 0%, var(--blue-deep) 100%);
+    background-attachment: fixed;
+  }
+
+  main {
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+  }
+
+  h1 {
+    font-family: "Bricolage Grotesque", "DM Sans", system-ui, sans-serif;
+    font-weight: 700;
+    font-size: clamp(2.4rem, 9vw, 3.4rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 28px;
+  }
+
+  .card {
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 28px;
+    padding: 20px 20px 22px;
+    box-shadow: 0 30px 60px -20px rgba(2, 12, 60, 0.65);
+  }
+
+  .qr-frame {
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #f1f4ff;
+  }
+
+  .qr-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .qr-missing {
+    padding: 24px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .hint {
+    margin-top: 16px;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+
+  .thanks {
+    margin-top: 28px;
+    font-family: "Bricolage Grotesque", "DM Sans", system-ui, sans-serif;
+    font-weight: 500;
+    font-size: 1.1rem;
+    opacity: 0.9;
+  }
+
+  @media (max-width: 380px) {
+    .card { padding: 14px 14px 18px; border-radius: 22px; }
+  }
+</style>
+</head>
+<body>
+  <main>
+    <h1>For direct gifts</h1>
+
+    <div class="card">
+      <div class="qr-frame">
+        <img src="qr.png" alt="GCash QR code for direct gifts"
+             onerror="this.replaceWith(Object.assign(document.createElement('p'),{className:'qr-missing',textContent:'Add your QR image as qr.png in the same folder as index.html.'}))">
+      </div>
+      <p class="hint">Scan with GCash or any bank app that supports InstaPay.</p>
+    </div>
+
+    <p class="thanks">Thank you for the support!</p>
+  </main>
+</body>
+</html>
